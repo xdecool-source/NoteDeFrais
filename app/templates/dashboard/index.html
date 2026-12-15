@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="dashboard-club-logo">
+    <img src="/static/img/logo-club.webp" alt="Logo du Tennis de Table Thuirinois">
+</div>
 <h2>Bienvenue {{ user.full_name.split()[1] }}</h2>
 <hr>
 <p>Utilisateur : {{ user.username }}</p>

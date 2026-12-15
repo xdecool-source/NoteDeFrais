@@ -231,3 +231,73 @@
         font-size: 0.7rem;
     }
 }
+
+
+/* Logo du club dans l'en-tête de toutes les pages */
+.club-logo {
+    display: block;
+    width: 112px;
+    max-height: 64px;
+    height: auto;
+    object-fit: contain;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+@media (max-width: 576px) {
+    .club-logo {
+        width: 78px;
+        max-height: 48px;
+    }
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Logo compact : ne doit pas agrandir ni déformer la barre de navigation */
+.navbar .container {
+    position: relative;
+}
+.navbar .club-logo {
+    position: absolute;
+    top: 5px;
+    right: 0px;
+    z-index: 5;
+    display: block;
+    width: 56px !important;
+    height: 42px !important;
+    min-width: 0 !important;
+    max-width: 56px !important;
+    max-height: 42px !important;
+    object-fit: contain;
+    margin: 0 !important;
+}
+@media (max-width: 576px) {
+    .navbar .club-logo {
+        width: 42px !important;
+        height: 32px !important;
+        max-width: 42px !important;
+        max-height: 32px !important;
+        right: 0px;
+    }
+}
+
+
+/* Logo affiché uniquement sur la première page (tableau de bord) */
+.dashboard-club-logo {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 12px;
+}
+.dashboard-club-logo img {
+    display: block;
+    width: 72px;
+    height: 54px;
+    object-fit: contain;
+}
+@media (max-width: 576px) {
+    .dashboard-club-logo img {
+        width: 58px;
+        height: 44px;
+    }
+}
