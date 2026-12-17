@@ -39,12 +39,32 @@
 <!-- BARRE DE NAVIGATION       -->
 <nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow-sm">
     <div class="container">
-        <!-- NOM APPLICATION -->
-        <a
-            class="navbar-brand fw-bold"
-            href="/dashboard/">
-            TT Thuirinois {{ APP_SAISON }}
-        </a>
+        <!-- BANDEAU DE CONNEXION : identité dédiée à cette page uniquement -->
+        {% if request.url.path == '/auth/login' %}
+            <div class="d-flex align-items-center justify-content-between w-100">
+                <a
+                    class="navbar-brand fw-bold mb-0"
+                    href="/auth/login">
+                    Gestion des Notes de Frais
+                </a>
+
+                <img
+                    src="/static/img/logo-club.webp"
+                    alt="Logo du Tennis de Table Thuirinois"
+                    style="
+                        width: 48px;
+                        height: 42px;
+                        object-fit: contain;
+                    ">
+            </div>
+        {% else %}
+            <!-- NOM APPLICATION -->
+            <a
+                class="navbar-brand fw-bold"
+                href="/dashboard/">
+                TT Thuirinois {{ APP_SAISON }}
+            </a>
+        {% endif %}
         <!-- MENU UTILISATEUR CONNECTE -->
         {% if user is defined and user %}
             <!-- BOUTON MENU MOBILE -->
